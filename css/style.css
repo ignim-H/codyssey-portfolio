@@ -680,6 +680,29 @@ h3 {
   font-size: var(--font-size-small);
 }
 
+/* form.js 가 붙이는 상태 클래스 */
+.form-field__input.is-invalid {
+  border-color: var(--color-error);
+}
+
+.form-field__input.is-valid {
+  border-color: var(--color-success);
+}
+
+.form-success {
+  display: none;
+  margin: 0;
+  padding: var(--space-2);
+  border-radius: 10px;
+  background: rgba(43, 138, 62, 0.12);
+  color: var(--color-success);
+  font-weight: 700;
+}
+
+.form-success.visible {
+  display: block;
+}
+
 /* ---------- 11. Footer ---------- */
 .footer {
   padding: var(--space-4) 0;
