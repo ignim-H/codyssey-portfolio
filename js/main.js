@@ -11,4 +11,5 @@ const initFooterYear = () => {
 initTheme();
 initNav();
 initReveal();
+initProjects();
 initFooterYear();
