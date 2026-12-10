@@ -1,0 +1,160 @@
+$ cd ~/Documents/codyssey-portfolio
+$ git init -b main
+Initialized empty Git repository in ~/Documents/codyssey-portfolio/.git/
+
+$ git remote add origin https://github.com/ignim-H/codyssey-portfolio.git
+
+$ git add -A
+
+$ git commit -m "Chore: 프로젝트 폴더 구조 구성 (index.html, css/, js/, images/) + VS Code Live Server 설정"
+[main (root-commit) b837047] Chore: 프로젝트 폴더 구조 구성 (index.html, css/, js/, images/) + VS Code Live Server 설정
+ 8 files changed, 146 insertions(+)
+ create mode 100644 .gitattributes
+ create mode 100644 .gitignore
+ create mode 100644 .vscode/extensions.json
+ create mode 100644 .vscode/settings.json
+ create mode 100644 css/style.css
+ create mode 100644 images/favicon.svg
+ create mode 100644 index.html
+ create mode 100644 js/main.js
+
+$ git push -u origin main
+To https://github.com/ignim-H/codyssey-portfolio.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+
+$ git add -A
+
+$ git commit -m "Feat: 시맨틱 마크업으로 Hero·About·Skills·Projects·Contact·Footer 섹션 구성"
+[main 354e667] Feat: 시맨틱 마크업으로 Hero·About·Skills·Projects·Contact·Footer 섹션 구성
+ 3 files changed, 175 insertions(+), 2 deletions(-)
+ create mode 100644 images/profile.svg
+
+$ git add -A
+
+$ git commit -m "Style: 모바일 퍼스트 반응형 레이아웃 (Flexbox 네비, Grid 카드, 768/1024px, hover·shadow)"
+[main 3865c16] Style: 모바일 퍼스트 반응형 레이아웃 (Flexbox 네비, Grid 카드, 768/1024px, hover·shadow)
+ 1 file changed, 470 insertions(+)
+
+$ git add -A
+
+$ git commit -m "Feat: 다크 모드 토글 + localStorage 저장 + 시스템 설정(prefers-color-scheme) 감지"
+[main 02ca88a] Feat: 다크 모드 토글 + localStorage 저장 + 시스템 설정(prefers-color-scheme) 감지
+ 4 files changed, 104 insertions(+)
+ create mode 100644 js/theme.js
+
+$ git add -A
+
+$ git commit -m "Feat: 햄버거 메뉴·부드러운 스크롤·맨 위로 버튼(300px)·스크롤 시 네비 배경 변경(60px)"
+[main e45789f] Feat: 햄버거 메뉴·부드러운 스크롤·맨 위로 버튼(300px)·스크롤 시 네비 배경 변경(60px)
+ 4 files changed, 184 insertions(+)
+ create mode 100644 js/nav.js
+
+$ git add -A
+
+$ git commit -m "Feat: Intersection Observer 스크롤 애니메이션 (threshold 0.2)"
+[main 7312f2d] Feat: Intersection Observer 스크롤 애니메이션 (threshold 0.2)
+ 4 files changed, 48 insertions(+)
+ create mode 100644 js/reveal.js
+
+$ git add -A
+
+$ git commit -m "Feat: GitHub API 프로젝트 카드 렌더링 (로딩/성공/에러/빈 상태, 403 요청 한도 처리)"
+[main 095d3a9] Feat: GitHub API 프로젝트 카드 렌더링 (로딩/성공/에러/빈 상태, 403 요청 한도 처리)
+ 4 files changed, 288 insertions(+)
+ create mode 100644 js/projects.js
+
+$ git checkout -b feature/project-filter
+Switched to a new branch 'feature/project-filter'
+
+$ git add -A
+
+$ git commit -m "Feat: 언어별 프로젝트 필터 (array.filter, 보너스)"
+[feature/project-filter 9f92bc2] Feat: 언어별 프로젝트 필터 (array.filter, 보너스)
+ 3 files changed, 67 insertions(+), 1 deletion(-)
+
+$ git push -u origin feature/project-filter
+remote: 
+remote: Create a pull request for 'feature/project-filter' on GitHub by visiting:        
+remote:      https://github.com/ignim-H/codyssey-portfolio/pull/new/feature/project-filter        
+remote: 
+To https://github.com/ignim-H/codyssey-portfolio.git
+ * [new branch]      feature/project-filter -> feature/project-filter
+branch 'feature/project-filter' set up to track 'origin/feature/project-filter'.
+
+$ git checkout main
+Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 6 commits.
+  (use "git push" to publish your local commits)
+
+$ git merge --no-ff feature/project-filter -m "Merge: feature/project-filter 브랜치 병합 (언어별 필터)"
+Merge made by the 'ort' strategy.
+ css/style.css  | 31 +++++++++++++++++++++++++++++++
+ index.html     |  1 +
+ js/projects.js | 36 +++++++++++++++++++++++++++++++++++-
+ 3 files changed, 67 insertions(+), 1 deletion(-)
+
+$ git add -A
+
+$ git commit -m "Feat: 문의 폼 유효성 검사 (필수값·이메일 형식·칸별 에러 메시지·성공 메시지)"
+[main d6280a2] Feat: 문의 폼 유효성 검사 (필수값·이메일 형식·칸별 에러 메시지·성공 메시지)
+ 4 files changed, 135 insertions(+)
+ create mode 100644 js/form.js
+
+$ git checkout -b feature/typing-effect
+Switched to a new branch 'feature/typing-effect'
+
+$ git add -A
+
+$ git commit -m "Feat: Hero 타이핑 효과 (보너스)"
+[feature/typing-effect 792c1cd] Feat: Hero 타이핑 효과 (보너스)
+ 4 files changed, 99 insertions(+)
+ create mode 100644 js/typing.js
+
+$ git push -u origin feature/typing-effect
+remote: 
+remote: Create a pull request for 'feature/typing-effect' on GitHub by visiting:        
+remote:      https://github.com/ignim-H/codyssey-portfolio/pull/new/feature/typing-effect        
+remote: 
+To https://github.com/ignim-H/codyssey-portfolio.git
+ * [new branch]      feature/typing-effect -> feature/typing-effect
+branch 'feature/typing-effect' set up to track 'origin/feature/typing-effect'.
+
+$ git checkout main
+Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 9 commits.
+  (use "git push" to publish your local commits)
+
+$ git merge --no-ff feature/typing-effect -m "Merge: feature/typing-effect 브랜치 병합 (Hero 타이핑 효과)"
+Merge made by the 'ort' strategy.
+ css/style.css | 30 +++++++++++++++++++++++++++
+ index.html    |  2 ++
+ js/main.js    |  1 +
+ js/typing.js  | 66 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 99 insertions(+)
+ create mode 100644 js/typing.js
+
+$ git add -A
+
+$ git commit -m "Docs: README 작성 (기능·상태-렌더링 흐름·기준값·배포 URL·스크린샷)"
+[main 45b629b] Docs: README 작성 (기능·상태-렌더링 흐름·기준값·배포 URL·스크린샷)
+ 14 files changed, 245 insertions(+)
+ create mode 100644 README.md
+ create mode 100644 docs/screenshots/dark-hero.png
+ create mode 100644 docs/screenshots/dark.png
+ create mode 100644 docs/screenshots/desktop-hero.png
+ create mode 100644 docs/screenshots/desktop.png
+ create mode 100644 docs/screenshots/form-error.png
+ create mode 100644 docs/screenshots/form-success.png
+ create mode 100644 docs/screenshots/mobile-menu.png
+ create mode 100644 docs/screenshots/mobile-projects.png
+ create mode 100644 docs/screenshots/mobile.png
+ create mode 100644 docs/screenshots/state-403.png
+ create mode 100644 docs/screenshots/state-empty.png
+ create mode 100644 docs/screenshots/state-error.png
+ create mode 100644 docs/screenshots/state-loading.png
+
+$ git push origin main
+To https://github.com/ignim-H/codyssey-portfolio.git
+   b837047..45b629b  main -> main
+
