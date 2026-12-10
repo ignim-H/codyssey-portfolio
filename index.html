@@ -14,8 +14,149 @@
   <script src="js/main.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1>ignim 포트폴리오 (준비 중)</h1>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <!-- ===== Header: 로고(왼쪽) + 메뉴(오른쪽), Flexbox ===== -->
+  <header class="header">
+    <nav class="nav container" aria-label="주요 메뉴">
+      <a class="nav__logo" href="#hero"><span class="nav__prompt">~/</span>ignim</a>
+
+      <ul class="nav__menu" id="nav-menu">
+        <li><a class="nav__link" href="#about">About</a></li>
+        <li><a class="nav__link" href="#skills">Skills</a></li>
+        <li><a class="nav__link" href="#projects">Projects</a></li>
+        <li><a class="nav__link" href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav__actions">
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ===== Hero: 인사말 + CTA 버튼 ===== -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <p class="hero__eyebrow"><span class="mono">$ whoami</span></p>
+        <h1 class="hero__title" id="hero-title">안녕하세요,<br>개발을 배우는 <strong>ignim</strong> 입니다.</h1>
+        <p class="hero__lead">터미널과 Docker 로 개발 환경을 만들고, Python 으로 문제를 풀고, 이제 웹을 배우고 있어요.</p>
+        <div class="hero__cta">
+          <a class="button button--primary" href="#projects">프로젝트 보기</a>
+          <a class="button button--ghost" href="#contact">연락하기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== About: 자기소개 + 프로필 이미지 ===== -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <h2 class="section__title" id="about-title"><span class="section__num">01.</span> About</h2>
+        <div class="about reveal">
+          <img class="about__image" src="images/profile.svg" width="240" height="240"
+               alt="ignim 프로필 일러스트: 터미널 창 앞에서 노트북으로 코딩하는 캐릭터">
+          <div class="about__text">
+            <p>
+              코디세이(Codyssey) AI/SW 과정에서 개발을 처음부터 다시 다지고 있는 <strong>ignim</strong> 입니다.
+              대학교 2학년 때 동기와 함께 교내 코딩대회에 나가 알티노로 자율주행 자동차를 만든 것이
+              제 첫 프로젝트였어요.
+            </p>
+            <p>
+              코디세이에서는 터미널과 Docker 로 개발 환경을 구성하고, Python 으로 콘솔 퀴즈 게임과
+              MAC 연산 기반 Mini NPU 시뮬레이터를 만들었습니다. 지금은 HTML, CSS, JavaScript 만으로
+              이 사이트를 만들며 "이벤트 → 상태 → 화면" 의 흐름을 익히고 있어요.
+            </p>
+            <ul class="about__facts">
+              <li><span class="mono">과정</span> 코디세이 AI/SW 서울캠퍼스</li>
+              <li><span class="mono">관심</span> 개발 환경 자동화, 시뮬레이션, 웹 프론트엔드</li>
+              <li><span class="mono">다음 목표</span> React 로 컴포넌트와 상태 관리 익히기</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Skills: 기술 스택 ===== -->
+    <section class="section section--alt" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <h2 class="section__title" id="skills-title"><span class="section__num">02.</span> Skills</h2>
+        <div class="skills">
+          <article class="skill-card reveal">
+            <h3 class="skill-card__title">Web</h3>
+            <ul class="skill-card__list">
+              <li><span class="chip">HTML5</span> 시맨틱 마크업, 접근성 있는 폼</li>
+              <li><span class="chip">CSS3</span> Flexbox, Grid, 변수, 반응형</li>
+              <li><span class="chip">JavaScript</span> DOM, 이벤트, fetch, async/await</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <h3 class="skill-card__title">Language</h3>
+            <ul class="skill-card__list">
+              <li><span class="chip">Python</span> 클래스, 예외 처리, JSON 저장</li>
+              <li><span class="chip">unittest</span> 경계값·오류 케이스 테스트</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <h3 class="skill-card__title">Tools</h3>
+            <ul class="skill-card__list">
+              <li><span class="chip">Git · GitHub</span> 브랜치, 병합, 커밋 규칙</li>
+              <li><span class="chip">Docker</span> 이미지 빌드, 포트, 볼륨</li>
+              <li><span class="chip">Bash</span> 실습 자동화 스크립트</li>
+              <li><span class="chip">VS Code</span> Live Server 로 실시간 확인</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Projects: GitHub API 로 카드를 채운다 ===== -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <h2 class="section__title" id="projects-title"><span class="section__num">03.</span> Projects</h2>
+        <p class="section__lead">GitHub 의 공개 저장소를 실시간으로 불러옵니다.</p>
+        <div class="projects__body" id="project-list" aria-live="polite">
+          <p class="state-message">프로젝트를 불러오려면 JavaScript 가 필요합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contact: 문의 폼 ===== -->
+    <section class="section section--alt" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 class="section__title" id="contact-title"><span class="section__num">04.</span> Contact</h2>
+        <p class="section__lead">궁금한 점이나 함께 하고 싶은 일이 있다면 남겨 주세요.</p>
+        <form class="contact-form reveal" id="contact-form" novalidate>
+          <div class="form-field">
+            <label class="form-field__label" for="name">이름</label>
+            <input class="form-field__input" type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error">
+            <p class="form-field__error" id="name-error"></p>
+          </div>
+          <div class="form-field">
+            <label class="form-field__label" for="email">이메일</label>
+            <input class="form-field__input" type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error">
+            <p class="form-field__error" id="email-error"></p>
+          </div>
+          <div class="form-field">
+            <label class="form-field__label" for="message">메시지</label>
+            <textarea class="form-field__input" id="message" name="message" rows="5" aria-describedby="message-error"></textarea>
+            <p class="form-field__error" id="message-error"></p>
+          </div>
+          <button class="button button--primary" type="submit">보내기</button>
+          <p class="form-success" role="status"></p>
+        </form>
+      </div>
+    </section>
   </main>
+
+  <!-- ===== Footer: 저작권 + 소셜 링크 ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year">2026</span> ignim. All rights reserved.</p>
+      <ul class="footer__links">
+        <li><a href="https://github.com/ignim-H" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/ignim-H/codyssey-portfolio" target="_blank" rel="noopener">이 사이트 코드</a></li>
+      </ul>
+    </div>
+  </footer>
+
 </body>
 </html>

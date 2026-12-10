@@ -5,6 +5,7 @@
    ===================================================================== */
 
 const initFooterYear = () => {
+  document.querySelector('#year').textContent = new Date().getFullYear();
 };
 
 initFooterYear();
