@@ -47,6 +47,27 @@
   --transition: 0.25s ease;
 }
 
+/* 다크 모드: 같은 변수 이름에 다른 값만 넣는다 → 나머지 CSS 는 그대로 */
+[data-theme="dark"] {
+  --color-bg: #12161c;
+  --color-surface: #1b2129;
+  --color-surface-alt: #161b22;
+  --color-text: #e6e8eb;
+  --color-muted: #9aa3ad;
+  --color-border: #2d3540;
+  --color-primary: #2dd4bf;
+  --color-primary-strong: #5eead4;
+  --color-on-primary: #0b1f1d;
+  --color-accent: #ff8a5b;
+  --color-error: #ff6b6b;
+  --color-success: #69db7c;
+  --color-header: rgba(18, 22, 28, 0.6);
+  --color-header-scrolled: rgba(27, 33, 41, 0.96);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+  --shadow-card-hover: 0 6px 16px rgba(0, 0, 0, 0.45), 0 16px 40px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
 /* ---------- 2. 기본 ---------- */
 *,
 *::before,

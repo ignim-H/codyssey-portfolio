@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <!-- defer: HTML 을 끝까지 읽은 뒤, 적힌 순서대로 실행된다 -->
+  <script src="js/theme.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -29,6 +30,9 @@
       </ul>
 
       <div class="nav__actions">
+        <button class="icon-button theme-toggle" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+          <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+        </button>
       </div>
     </nav>
   </header>
