@@ -11,14 +11,17 @@
 
 const GITHUB_USER = 'ignim-H';
 const REPOS_URL = `https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=100`;
+const ALL_LANGUAGES = '전체';
 
 const projectState = {
   status: 'loading',
   repos: [],
   errorMessage: '',
+  filter: ALL_LANGUAGES,
 };
 
 const projectList = document.querySelector('#project-list');
+const projectFilters = document.querySelector('.projects__filters');
 
 // 상태를 바꾸는 유일한 통로: 바꾸고 → 바로 다시 그린다 (React 의 setState 와 같은 생각)
 const setProjectState = (changes) => {
@@ -83,16 +86,40 @@ const stateTemplates = {
     </div>`,
 };
 
+// ---------- 언어별 필터 (보너스) ----------
+const getLanguages = (repos) => [ALL_LANGUAGES, ...new Set(repos.map(({ language }) => language))];
+
+const getVisibleRepos = () => {
+  const { repos, filter } = projectState;
+  return filter === ALL_LANGUAGES ? repos : repos.filter(({ language }) => language === filter);
+};
+
+const renderFilters = () => {
+  const { status, repos, filter } = projectState;
+  if (status !== 'success') {
+    projectFilters.innerHTML = '';
+    return;
+  }
+  projectFilters.innerHTML = getLanguages(repos)
+    .map((language) => {
+      const isActive = language === filter;
+      return `<button class="filter-button${isActive ? ' active' : ''}" type="button"
+        data-language="${escapeHTML(language)}" aria-pressed="${isActive}">${escapeHTML(language)}</button>`;
+    })
+    .join('');
+};
+
 // ---------- 렌더링: 상태 → 화면 ----------
 const renderProjects = () => {
   const { status } = projectState;
+  renderFilters();
 
   if (status !== 'success') {
     projectList.innerHTML = stateTemplates[status]();
     return;
   }
 
-  const visible = projectState.repos;
+  const visible = getVisibleRepos();
   projectList.innerHTML = `
     <p class="projects__count">${visible.length}개 프로젝트</p>
     <ul class="project-grid">${visible.map(projectCardTemplate).join('')}</ul>`;
@@ -149,6 +176,13 @@ const initProjects = () => {
     if (event.target.closest('[data-action="retry"]')) {
       demoState = null;
       loadProjects();
+    }
+  });
+
+  projectFilters.addEventListener('click', (event) => {
+    const button = event.target.closest('.filter-button');
+    if (button) {
+      setProjectState({ filter: button.dataset.language });
     }
   });
 
