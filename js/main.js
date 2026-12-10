@@ -9,4 +9,5 @@ const initFooterYear = () => {
 };
 
 initTheme();
+initNav();
 initFooterYear();

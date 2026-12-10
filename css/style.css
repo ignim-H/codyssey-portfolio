@@ -210,6 +210,13 @@ h3 {
   transition: background-color var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
 
+/* 스크롤 60px 이상: nav.js 가 .scrolled 를 붙인다 */
+.header.scrolled {
+  background: var(--color-header-scrolled);
+  border-bottom-color: var(--color-border);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
 .nav {
   display: flex;
   align-items: center;
@@ -252,6 +259,19 @@ h3 {
   box-shadow: var(--shadow-card);
 }
 
+/* nav.js 가 classList.toggle('active') 로 붙였다 뗀다 */
+.nav__menu.active {
+  display: flex;
+  animation: drop-down 0.25s ease;
+}
+
+@keyframes drop-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
 .nav__link {
   display: block;
   padding: var(--space-1) var(--space-2);
@@ -265,6 +285,33 @@ h3 {
 .nav__link:hover {
   color: var(--color-primary);
   background: var(--color-surface-alt);
+}
+
+/* 햄버거 버튼: 막대 3개 → 열리면 X 모양 */
+.nav__toggle {
+  gap: 4px;
+  align-content: center;
+}
+
+.nav__bar {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.nav__toggle.active .nav__bar:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.nav__toggle.active .nav__bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav__toggle.active .nav__bar:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
 }
 
 /* ---------- 5. 섹션 공통 ---------- */
@@ -509,6 +556,38 @@ h3 {
   color: var(--color-primary);
 }
 
+/* ---------- 12. 맨 위로 버튼 (스크롤 300px 이상에서 .visible) ---------- */
+.scroll-top {
+  position: fixed;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  z-index: 40;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 1.3rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-card-hover);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+}
+
+.scroll-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.scroll-top:hover {
+  background: var(--color-primary-strong);
+}
+
 /* ---------- 14. 태블릿 (768px 이상) ---------- */
 @media (min-width: 768px) {
   :root {
@@ -531,6 +610,10 @@ h3 {
     border: 0;
     box-shadow: none;
     margin-left: auto;
+  }
+
+  .nav__toggle {
+    display: none;
   }
 
   .about {

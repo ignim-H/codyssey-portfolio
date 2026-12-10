@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/style.css">
   <!-- defer: HTML 을 끝까지 읽은 뒤, 적힌 순서대로 실행된다 -->
   <script src="js/theme.js" defer></script>
+  <script src="js/nav.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -32,6 +33,11 @@
       <div class="nav__actions">
         <button class="icon-button theme-toggle" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
           <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+        </button>
+        <button class="icon-button nav__toggle" type="button" aria-label="메뉴 열기" aria-controls="nav-menu" aria-expanded="false">
+          <span class="nav__bar"></span>
+          <span class="nav__bar"></span>
+          <span class="nav__bar"></span>
         </button>
       </div>
     </nav>
@@ -162,5 +168,6 @@
     </div>
   </footer>
 
+  <button class="scroll-top" type="button" aria-label="맨 위로 이동">↑</button>
 </body>
 </html>
