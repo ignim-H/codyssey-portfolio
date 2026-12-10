@@ -10,4 +10,5 @@ const initFooterYear = () => {
 
 initTheme();
 initNav();
+initReveal();
 initFooterYear();

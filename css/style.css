@@ -588,6 +588,20 @@ h3 {
   background: var(--color-primary-strong);
 }
 
+/* ---------- 13. 스크롤 애니메이션 ----------
+   reveal.js 가 실행돼야 <html> 에 .reveal-ready 가 붙어서 숨김이 적용된다.
+   (JS 가 꺼져 있어도 내용은 보인다) */
+.reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-ready .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
 /* ---------- 14. 태블릿 (768px 이상) ---------- */
 @media (min-width: 768px) {
   :root {
