@@ -13,4 +13,5 @@ initNav();
 initReveal();
 initProjects();
 initForm();
+initTyping();
 initFooterYear();

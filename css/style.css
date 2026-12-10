@@ -380,6 +380,36 @@ h3 {
   margin-top: var(--space-4);
 }
 
+/* 타이핑 효과 (보너스): typing.js 가 글자를 하나씩 채운다 */
+.hero__typing {
+  min-height: 1.7em;
+  margin: 0;
+  white-space: nowrap; /* 글자가 늘어나며 줄이 바뀌어 아래 버튼이 들썩이지 않게 */
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: 0.95rem;
+}
+
+.hero__prompt {
+  color: var(--color-accent);
+}
+
+.hero__cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--color-primary);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 /* ---------- 7. About (Flexbox: 사진 + 글) ---------- */
 .about {
   display: flex;
