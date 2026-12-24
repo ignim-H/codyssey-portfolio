@@ -265,17 +265,17 @@ toggleButton.addEventListener('click', () => {   // 0) 이벤트
 **실측: 배포 사이트를 휴대폰 크기(390px)로 열었을 때** (전체: [docs/mobile-first-check.md](docs/mobile-first-check.md))
 
 <!-- PERF:START -->
-측정: 2026. 12. 24. 오후 3:17:50 · 배포 사이트(https://ignim-h.github.io/codyssey-portfolio/)를 Microsoft Edge(headless)로 직접 열어 잼 · 첫 방문(캐시 없음)
+측정: 2026. 12. 24. 오후 3:19:09 · 배포 사이트(https://ignim-h.github.io/codyssey-portfolio/)를 Microsoft Edge(headless)로 직접 열어 잼 · 첫 방문(캐시 없음)
 
 | 조건 | 첫 글자가 보인 시점 (FCP) | 가장 큰 요소가 보인 시점 (LCP) | 레이아웃 밀림 (CLS) | 전부 로드 (load) |
 | --- | --- | --- | --- | --- |
-| 390px · 제한 없음 | 848ms | 848ms | 0.013 | 1012ms |
-| 390px · CPU 4배 느리게 + 느린 4G | 1360ms | 1360ms | 0.009 | 2969ms |
+| 390px · 제한 없음 | 852ms | 852ms | 0.01 | 1077ms |
+| 390px · CPU 4배 느리게 + 느린 4G | 1444ms | 1444ms | 0.01 | 3049ms |
 
 | 받은 파일 (전송 크기) | HTML 3.2KB · CSS 4.8KB · JS 9.5KB(7개, 모두 `defer`) · 이미지 1KB(SVG) |
 | --- | --- |
 | 렌더링을 막는 스크립트 | 0개 |
-| 크기(width/height)를 적은 이미지 | 1/1개 → 이미지가 늦게 와도 자리가 미리 잡혀 CLS 0.009 |
+| 크기(width/height)를 적은 이미지 | 1/1개 → 이미지가 늦게 와도 자리가 미리 잡혀 CLS 0.01 |
 | 390px 에서 가로 스크롤 | 없음 (문서 폭 390px / 화면 390px) |
 
 **화면 폭마다 실제로 적용되는 CSS 규칙** (브라우저의 `document.styleSheets` 에서 직접 셈)

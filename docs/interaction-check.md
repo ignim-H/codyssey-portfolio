@@ -1,6 +1,6 @@
 # 인터랙션 동작 확인 (자동 측정)
 
-- 측정: 2026. 12. 24. 오후 3:17:50 · 대상: https://ignim-h.github.io/codyssey-portfolio/ · Microsoft Edge(headless)로 실제 클릭·스크롤·입력을 하고 DOM 상태를 읽어 확인
+- 측정: 2026. 12. 24. 오후 3:19:09 · 대상: https://ignim-h.github.io/codyssey-portfolio/ · Microsoft Edge(headless)로 실제 클릭·스크롤·입력을 하고 DOM 상태를 읽어 확인
 - 결과: **23/23개 통과**
 
 | 기능 | 조작 | 확인한 결과 | 통과 |
@@ -26,8 +26,8 @@
 | 햄버거 메뉴 | Esc | 메뉴 열림=false | ✅ |
 | 햄버거 메뉴 | 메뉴 안 링크 탭 | 메뉴 닫힘=true, 위치=#projects 근처 | ✅ |
 | 햄버거 메뉴 | 1024px 로 넓힘 | 햄버거 버튼 보임=false | ✅ |
-| Projects (성공 상태) | GitHub API 응답 후 | 카드 35개 렌더링, "7개 프로젝트", 필터 버튼: 전체 / Python / JavaScript / Shell / 기타 | ✅ |
-| Projects 필터 | "Python" 버튼 클릭 | 카드 35개 → 15개, "3개 프로젝트" | ✅ |
+| Projects (성공 상태) | GitHub API 응답 후 | 카드 7개 렌더링, "7개 프로젝트", 필터 버튼: 전체 / Python / JavaScript / Shell / 기타 | ✅ |
+| Projects 필터 | "Python" 버튼 클릭 | 카드 7개 → 3개, "3개 프로젝트" | ✅ |
 
 | 450px 스크롤: 헤더 배경 + 맨 위로 버튼 | Skills 로 스크롤 직후 (떠오르는 중) | 1.2초 뒤 (다 나타남) |
 | --- | --- | --- |
