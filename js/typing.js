@@ -5,10 +5,10 @@
    ===================================================================== */
 
 const TYPING_PHRASES = [
-  'docker run -d -p 8080:80 my-web',
-  'python main.py  # Mini NPU 시뮬레이터',
-  'await fetch("/users/ignim-H/repos")',
-  '다음 목표: React 컴포넌트와 상태 관리',
+  'ssh ubuntu@54.116.143.114',
+  'curl -s localhost/health',
+  'python main.py commit',
+  'python -m unittest -v',
 ];
 const TYPE_DELAY = 70; // 한 글자 쓰는 간격(ms)
 const DELETE_DELAY = 35; // 한 글자 지우는 간격(ms)

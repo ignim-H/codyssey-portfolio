@@ -58,7 +58,7 @@ const renderForm = () => {
 
   formSuccess.classList.toggle('visible', submitted);
   formSuccess.textContent = submitted
-    ? `${senderName}님, 메시지가 접수됐어요! (연습용 폼이라 실제 메일은 보내지 않아요)`
+    ? `${senderName}님, 입력한 내용이 모두 올바르게 확인됐어요. 연습용 폼이라 실제로 보내지는 않았으니, GitHub 로 연락해 주세요.`
     : '';
 };
 
