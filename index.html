@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="코디세이에서 개발을 배우고 있는 ignim 의 포트폴리오입니다. 터미널, Docker, Python, 그리고 웹을 공부하고 있습니다.">
-  <title>ignim | 포트폴리오</title>
+  <meta name="description" content="코디세이 AI/SW 과정에서 터미널 작업실부터 AWS 배포, AI 커밋 도우미까지 미션 9개를 끝낸 ignim 의 포트폴리오입니다. 모든 결과를 실제 실행 출력으로 남겼습니다.">
+  <meta name="theme-color" content="#EDF1F3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1A24" media="(prefers-color-scheme: dark)">
+  <title>ignim | 실행한 결과로 말하는 개발자</title>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <!-- defer: HTML 을 끝까지 읽은 뒤, 적힌 순서대로 실행된다 -->
   <script src="js/theme.js" defer></script>
@@ -26,14 +28,14 @@
   <header class="header">
     <nav class="nav container" aria-label="주요 메뉴">
       <a class="nav__logo" href="#hero"><span class="nav__prompt">~/</span>ignim</a>
-
       <ul class="nav__menu" id="nav-menu">
-        <li><a class="nav__link" href="#about">About</a></li>
-        <li><a class="nav__link" href="#skills">Skills</a></li>
-        <li><a class="nav__link" href="#projects">Projects</a></li>
-        <li><a class="nav__link" href="#contact">Contact</a></li>
+        <li><a class="nav__link" href="#about">소개</a></li>
+        <li><a class="nav__link" href="#work">대표 작업</a></li>
+        <li><a class="nav__link" href="#journey">지나온 길</a></li>
+        <li><a class="nav__link" href="#skills">기술</a></li>
+        <li><a class="nav__link" href="#projects">저장소</a></li>
+        <li><a class="nav__link" href="#contact">연락</a></li>
       </ul>
-
       <div class="nav__actions">
         <button class="icon-button theme-toggle" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
           <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
@@ -47,100 +49,271 @@
     </nav>
   </header>
 
-  <main id="main">
-    <!-- ===== Hero: 인사말 + CTA 버튼 ===== -->
-    <section class="hero" id="hero" aria-labelledby="hero-title">
-      <div class="container hero__inner">
-        <p class="hero__eyebrow"><span class="mono">$ whoami</span></p>
-        <h1 class="hero__title" id="hero-title">안녕하세요,<br>개발을 배우는 <strong>ignim</strong> 입니다.</h1>
-        <p class="hero__lead">터미널과 Docker 로 개발 환경을 만들고, Python 으로 문제를 풀고, 이제 웹을 배우고 있어요.</p>
-        <p class="hero__typing mono" aria-hidden="true"><span class="hero__prompt">&gt;</span> <span class="hero__typed"></span><span class="hero__cursor"></span></p>
+  <!-- 왼쪽을 따라 내려가는 main 브랜치 선. 섹션의 커밋 점들이 이 선 위에 놓인다 -->
+  <main id="main" class="graph">
+
+    <!-- ===== Hero ===== -->
+    <section class="hero graph__node" id="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <p class="ref"><span class="ref__head">HEAD</span> → main</p>
+        <h1 class="hero__title" id="hero-title">실행한 결과로 말하는<br>개발자 ignim입니다</h1>
+        <p class="hero__lead">
+          코디세이 AI/SW 과정에서 터미널 작업실부터 AWS 배포, AI 커밋 도우미까지 미션 9개를 끝냈어요.
+          결과는 모두 실제로 실행한 출력으로 저장소에 남겼습니다.
+        </p>
+        <p class="hero__typing mono" aria-hidden="true"><span class="hero__prompt">$</span> <span class="hero__typed"></span><span class="hero__cursor"></span></p>
         <div class="hero__cta">
-          <a class="button button--primary" href="#projects">프로젝트 보기</a>
-          <a class="button button--ghost" href="#contact">연락하기</a>
+          <a class="button button--primary" href="#work">대표 작업 보기</a>
+          <a class="button button--ghost" href="https://github.com/ignim-H" target="_blank" rel="noopener">GitHub 열기</a>
         </div>
       </div>
     </section>
 
-    <!-- ===== About: 자기소개 + 프로필 이미지 ===== -->
-    <section class="section" id="about" aria-labelledby="about-title">
+    <!-- ===== About: 짧은 소개 + 프로필 이미지 ===== -->
+    <section class="section graph__node" id="about" aria-labelledby="about-title">
+      <div class="container about">
+        <img class="about__image" src="images/profile.svg" width="160" height="160"
+             alt="ignim 프로필 일러스트: 터미널 창 앞에서 노트북으로 코딩하는 캐릭터">
+        <div class="about__text">
+          <h2 class="section__title" id="about-title">소개</h2>
+          <p>
+            대학교 2학년 때 동기와 알티노로 자율주행 자동차를 만든 것이 첫 프로젝트였어요.
+            지금은 코디세이에서 "직접 돌려 보고, 확인한 것만 쓴다"를 원칙으로 개발을 다지고 있습니다.
+            다음 목표는 만든 것을 실제 사용자에게 오래 운영해 보는 것이에요.
+          </p>
+          <dl class="about__facts">
+            <div><dt>과정</dt><dd>코디세이 AI/SW 서울캠퍼스</dd></div>
+            <div><dt>관심</dt><dd>클라우드 배포, 개발 도구 자동화, 웹 프론트엔드</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 대표 작업: 문제 → 한 일 → 결과 + 실제 실행 출력 ===== -->
+    <section class="section graph__node" id="work" aria-labelledby="work-title">
       <div class="container">
-        <h2 class="section__title" id="about-title"><span class="section__num">01.</span> About</h2>
-        <div class="about reveal">
-          <img class="about__image" src="images/profile.svg" width="240" height="240"
-               alt="ignim 프로필 일러스트: 터미널 창 앞에서 노트북으로 코딩하는 캐릭터">
-          <div class="about__text">
-            <p>
-              코디세이(Codyssey) AI/SW 과정에서 개발을 처음부터 다시 다지고 있는 <strong>ignim</strong> 입니다.
-              대학교 2학년 때 동기와 함께 교내 코딩대회에 나가 알티노로 자율주행 자동차를 만든 것이
-              제 첫 프로젝트였어요.
-            </p>
-            <p>
-              코디세이에서는 터미널과 Docker 로 개발 환경을 구성하고, Python 으로 콘솔 퀴즈 게임과
-              MAC 연산 기반 Mini NPU 시뮬레이터를 만들었습니다. 지금은 HTML, CSS, JavaScript 만으로
-              이 사이트를 만들며 "이벤트 → 상태 → 화면" 의 흐름을 익히고 있어요.
-            </p>
-            <ul class="about__facts">
-              <li><span class="mono">과정</span> 코디세이 AI/SW 서울캠퍼스</li>
-              <li><span class="mono">관심</span> 개발 환경 자동화, 시뮬레이션, 웹 프론트엔드</li>
-              <li><span class="mono">다음 목표</span> React 로 컴포넌트와 상태 관리 익히기</li>
+        <h2 class="section__title" id="work-title">대표 작업</h2>
+        <p class="section__lead">무엇을 풀었고 결과가 어땠는지, 실제 실행 출력과 함께 보여 드려요.</p>
+
+        <article class="case reveal" aria-labelledby="case-deploy">
+          <div class="case__text">
+            <p class="case__mission">미션 3-2 · AWS</p>
+            <h3 class="case__title" id="case-deploy">내가 만든 사이트를 인터넷에 공개하기</h3>
+            <dl class="case__story">
+              <div><dt>문제</dt><dd>이 포트폴리오를 누구나 접속하게 하되, 권한은 최소로 주고 끝나면 요금이 남지 않아야 했어요.</dd></div>
+              <div><dt>한 일</dt><dd>VPC·서브넷·인터넷 게이트웨이·라우팅을 직접 만들고, EC2와 Nginx로 공개했어요. 작업 계정은 서울 리전 EC2만 쓰는 최소 권한 정책으로 묶고, SSH는 내 IP 하나만 열었어요. 보너스로 HTTPS(Let's Encrypt)와 Docker 전환까지 했어요.</dd></div>
+              <div><dt>결과</dt><dd>바깥에서 사이트와 <code>/health</code> 모두 200, 다른 망에서 22·3306 포트는 막힘을 확인했어요. 정리 후 CloudTrail로 만든 것마다 지운 기록을 대조했고, 17개 리전 모두 남은 자원 0, 12월 청구 예상액 0달러였어요.</dd></div>
+            </dl>
+            <ul class="case__links">
+              <li><a href="https://github.com/ignim-H/codyssey-cloud-web-deploy" target="_blank" rel="noopener">저장소</a></li>
+              <li><a href="https://github.com/ignim-H/codyssey-cloud-web-deploy/blob/main/docs/run-log.md" target="_blank" rel="noopener">실행 기록 원문</a></li>
             </ul>
           </div>
-        </div>
+          <figure class="case__evidence">
+            <pre class="terminal" tabindex="0"><code><span class="t-cmd">$ curl -sS -i http://54.116.143.114/</span>
+HTTP/1.1 200 OK
+<span class="t-cmd">$ curl -s http://localhost/health</span>
+{"status":"ok","server":"nginx",...}
+<span class="t-cmd">$ bash infra/cs32_audit.sh 2026-12-26</span>
+== regions not all zero:
+(none)</code></pre>
+            <figcaption>바깥 접속 확인과 정리 후 전 리전 재조회 (실행 원문 발췌)</figcaption>
+          </figure>
+        </article>
+
+        <article class="case case--flip reveal" aria-labelledby="case-gitgen">
+          <div class="case__text">
+            <p class="case__mission">미션 3-3 · AI 도구</p>
+            <h3 class="case__title" id="case-gitgen">고친 코드 설명을 AI가 대신 쓰는 CLI</h3>
+            <dl class="case__story">
+              <div><dt>문제</dt><dd>커밋 메시지와 PR 설명을 쓰는 데 시간이 들고, 사람마다 형식이 달랐어요.</dd></div>
+              <div><dt>한 일</dt><dd><code>git diff</code>를 모아 비밀값을 가린 뒤 Gemini API로 초안을 만들고, 길이·섹션 규칙은 코드로 검사해요. 외부 라이브러리 없이 표준 라이브러리만 썼어요.</dd></div>
+              <div><dt>결과</dt><dd>2-1 가계부 저장소에 실제 기능을 더하고 이 도구로 PR을 만들었어요. 그 과정에서 서버 과부하(503)와 빈 체크리스트가 통과되는 문제를 찾아 고쳤고, 테스트 41개가 통과해요.</dd></div>
+            </dl>
+            <ul class="case__links">
+              <li><a href="https://github.com/ignim-H/codyssey-ai-gitgen" target="_blank" rel="noopener">저장소</a></li>
+              <li><a href="https://github.com/ignim-H/codyssey-budget-app/pull/1" target="_blank" rel="noopener">실제 PR #1</a></li>
+            </ul>
+          </div>
+          <figure class="case__evidence">
+            <pre class="terminal" tabindex="0"><code><span class="t-cmd">$ python main.py commit --why "..."</span>
+[SAFE] 안전 모드 ON: 마스킹 0건, diff 59줄 → 59줄 전송
+[DONE] 커밋 메시지 생성 완료 - API 호출 1회,
+       입력 1058 / 출력 203 토큰, 1.4초
+fix: 구두점 제외 단어 계수 및 상위 빈도 단어
+     추출 기능 추가</code></pre>
+            <figcaption>실제 Gemini API로 만든 커밋 메시지 초안 (실행 원문 발췌)</figcaption>
+          </figure>
+        </article>
+
+        <article class="case reveal" aria-labelledby="case-studylog">
+          <div class="case__text">
+            <p class="case__mission">미션 1-2 · React</p>
+            <h3 class="case__title" id="case-studylog">배운 것을 카드로 쌓는 학습 기록장</h3>
+            <dl class="case__story">
+              <div><dt>문제</dt><dd>미션마다 배운 개념과 트러블슈팅이 흩어져 다시 찾기 어려웠어요.</dd></div>
+              <div><dt>한 일</dt><dd>React 18과 React Router로 단일 페이지 앱을 만들고, Supabase(PostgreSQL)에 기록을 저장해 등록·조회·수정·삭제를 구현했어요.</dd></div>
+              <div><dt>결과</dt><dd>Vercel에 배포한 실제 사이트에서 CRUD 네 동작을 자동 조작으로 확인했고, 요청마다 응답 코드를 기록으로 남겼어요.</dd></div>
+            </dl>
+            <ul class="case__links">
+              <li><a href="https://codyssey-study-log.vercel.app" target="_blank" rel="noopener">사이트 열기</a></li>
+              <li><a href="https://github.com/ignim-H/codyssey-study-log" target="_blank" rel="noopener">저장소</a></li>
+            </ul>
+          </div>
+          <figure class="case__evidence">
+            <pre class="terminal" tabindex="0"><code>배포 사이트 CRUD 확인 (2026-12-21)
+Read    목록·상세      GET    → 200
+Create  등록           POST   → 201
+Update  제목·상태 수정  PATCH  → 200
+Delete  삭제           DELETE → 204
+콘솔 에러 0개</code></pre>
+            <figcaption>배포 사이트에서 Supabase로 나간 요청과 응답 (기록 요약)</figcaption>
+          </figure>
+        </article>
       </div>
     </section>
 
-    <!-- ===== Skills: 기술 스택 ===== -->
-    <section class="section section--alt" id="skills" aria-labelledby="skills-title">
+    <!-- ===== 지나온 길: 미션을 최신순 커밋 그래프로 ===== -->
+    <section class="section graph__node" id="journey" aria-labelledby="journey-title">
       <div class="container">
-        <h2 class="section__title" id="skills-title"><span class="section__num">02.</span> Skills</h2>
-        <div class="skills">
-          <article class="skill-card reveal">
-            <h3 class="skill-card__title">Web</h3>
-            <ul class="skill-card__list">
-              <li><span class="chip">HTML5</span> 시맨틱 마크업, 접근성 있는 폼</li>
-              <li><span class="chip">CSS3</span> Flexbox, Grid, 변수, 반응형</li>
-              <li><span class="chip">JavaScript</span> DOM, 이벤트, fetch, async/await</li>
-            </ul>
-          </article>
-          <article class="skill-card reveal">
-            <h3 class="skill-card__title">Language</h3>
-            <ul class="skill-card__list">
-              <li><span class="chip">Python</span> 클래스, 예외 처리, JSON 저장</li>
-              <li><span class="chip">unittest</span> 경계값·오류 케이스 테스트</li>
-            </ul>
-          </article>
-          <article class="skill-card reveal">
-            <h3 class="skill-card__title">Tools</h3>
-            <ul class="skill-card__list">
-              <li><span class="chip">Git · GitHub</span> 브랜치, 병합, 커밋 규칙</li>
-              <li><span class="chip">Docker</span> 이미지 빌드, 포트, 볼륨</li>
-              <li><span class="chip">Bash</span> 실습 자동화 스크립트</li>
-              <li><span class="chip">VS Code</span> Live Server 로 실시간 확인</li>
-            </ul>
-          </article>
-        </div>
+        <h2 class="section__title" id="journey-title">지나온 길</h2>
+        <p class="section__lead">
+          <code>git log</code>처럼 최신 미션이 위에 있어요. 해시와 날짜는 각 저장소의 실제 마지막 커밋이고,
+          <span class="legend legend--feature">곁가지</span>는 보너스 기능을 따로 만들고 병합한 브랜치예요.
+        </p>
+
+        <ol class="log">
+          <li class="commit reveal">
+            <p class="commit__meta"><span class="commit__hash">fd6b624</span> <time datetime="2026-12-26">2026-12-26</time> <span class="commit__tag">미션 3-3</span></p>
+            <h3 class="commit__title"><a href="https://github.com/ignim-H/codyssey-ai-gitgen" target="_blank" rel="noopener">AI 커밋·PR 초안 도우미</a></h3>
+            <p class="commit__desc">git diff → 비밀값 마스킹 → Gemini API → 형식 검증. 실제 저장소에 PR 적용.</p>
+            <p class="commit__branch"><span>feature/team-convention</span></p>
+          </li>
+          <li class="commit reveal">
+            <p class="commit__meta"><span class="commit__hash">14e7708</span> <time datetime="2026-12-26">2026-12-26</time> <span class="commit__tag">미션 3-2</span></p>
+            <h3 class="commit__title"><a href="https://github.com/ignim-H/codyssey-cloud-web-deploy" target="_blank" rel="noopener">AWS에 웹사이트 공개</a></h3>
+            <p class="commit__desc">VPC부터 직접 구성, 최소 권한 IAM, HTTPS, Docker, CloudTrail 감사와 비용 0 확인.</p>
+            <p class="commit__branch"><span>feature/docker-https</span></p>
+          </li>
+          <li class="commit reveal">
+            <p class="commit__meta"><span class="commit__hash">c598b1e</span> <time datetime="2026-12-26">2026-12-26</time> <span class="commit__tag">미션 3-1</span></p>
+            <h3 class="commit__title"><a href="https://github.com/ignim-H/codyssey-cloud-ai-workspace" target="_blank" rel="noopener">클라우드 작업 공간에 AI 붙이기</a></h3>
+            <p class="commit__desc">EC2에 SSH로 들어가 Nginx를 띄우고, 인스턴스 안에서 Gemini API 호출. 끝나고 자원 정리.</p>
+          </li>
+          <li class="commit reveal">
+            <p class="commit__meta"><span class="commit__hash">78c2124</span> <time datetime="2026-12-21">2026-12-21</time> <span class="commit__tag">미션 2-1</span></p>
+            <h3 class="commit__title"><a href="https://github.com/ignim-H/codyssey-budget-app" target="_blank" rel="noopener">파일에 저장하는 콘솔 가계부</a></h3>
+            <p class="commit__desc">제너레이터로 한 줄씩 처리, 공통 기능은 데코레이터로. 테스트 75개, mypy --strict 통과.</p>
+            <p class="commit__branch"><span>feature/validation-decorator</span> <span>feature/table-format</span> <span>feature/backup-recurring</span></p>
+          </li>
+          <li class="commit reveal">
+            <p class="commit__meta"><span class="commit__hash">8521fee</span> <time datetime="2026-12-21">2026-12-21</time> <span class="commit__tag">미션 1-2</span></p>
+            <h3 class="commit__title"><a href="https://github.com/ignim-H/codyssey-study-log" target="_blank" rel="noopener">React + Supabase 학습 기록장</a></h3>
+            <p class="commit__desc">React 단일 페이지 앱으로 기록 CRUD, Vercel 배포.</p>
+            <p class="commit__branch"><span>feature/note-filters</span> <span>feature/global-context</span></p>
+          </li>
+          <li class="commit reveal">
+            <p class="commit__meta"><span class="commit__hash">5248f29</span> <time datetime="2026-12-24">2026-12-24</time> <span class="commit__tag">미션 1-1</span></p>
+            <h3 class="commit__title"><a href="https://github.com/ignim-H/codyssey-portfolio/tree/v1.0-mission" target="_blank" rel="noopener">반응형 포트폴리오 (이 사이트의 첫 판)</a></h3>
+            <p class="commit__desc">HTML·CSS·JS만으로 다크 모드, GitHub API 카드, 폼 검증. 제출본은 태그 v1.0-mission.</p>
+            <p class="commit__branch"><span>feature/project-filter</span> <span>feature/typing-effect</span></p>
+          </li>
+          <li class="commit reveal">
+            <p class="commit__meta"><span class="commit__hash">ed5b78c</span> <time datetime="2026-11-21">2026-11-21</time> <span class="commit__tag">미션 3</span></p>
+            <h3 class="commit__title"><a href="https://github.com/ignim-H/codyssey-mini-npu" target="_blank" rel="noopener">Mini NPU 시뮬레이터</a></h3>
+            <p class="commit__desc">MAC 연산으로 십자가·X 패턴 판별. 외부 라이브러리 없이 반복문으로 구현하고 크기별 성능 측정.</p>
+            <p class="commit__branch"><span>feature/pattern-generator</span> <span>feature/flat-mac</span></p>
+          </li>
+          <li class="commit reveal">
+            <p class="commit__meta"><span class="commit__hash">ae38292</span> <time datetime="2026-11-21">2026-11-21</time> <span class="commit__tag">미션 2</span></p>
+            <h3 class="commit__title"><a href="https://github.com/ignim-H/codyssey-python-quiz" target="_blank" rel="noopener">콘솔 퀴즈 게임</a></h3>
+            <p class="commit__desc">4지선다 퀴즈 풀기·추가·삭제, state.json에 저장해 껐다 켜도 유지.</p>
+            <p class="commit__branch"><span>feature/play-quiz</span></p>
+          </li>
+          <li class="commit commit--root reveal">
+            <p class="commit__meta"><span class="commit__hash">361b50f</span> <time datetime="2026-11-21">2026-11-21</time> <span class="commit__tag">미션 1</span></p>
+            <h3 class="commit__title"><a href="https://github.com/ignim-H/ia-codyssey" target="_blank" rel="noopener">개발자용 작업실 꾸미기</a></h3>
+            <p class="commit__desc">터미널·Docker·Git으로 누가 실행해도 같은 결과가 나오는 환경 구성. 첫 커밋 2026-11-03.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- ===== Projects: GitHub API 로 카드를 채운다 ===== -->
-    <section class="section" id="projects" aria-labelledby="projects-title">
+    <!-- ===== 기술: 기술마다 쓴 곳을 연결 ===== -->
+    <section class="section graph__node" id="skills" aria-labelledby="skills-title">
       <div class="container">
-        <h2 class="section__title" id="projects-title"><span class="section__num">03.</span> Projects</h2>
-        <p class="section__lead">GitHub 의 공개 저장소를 실시간으로 불러옵니다.</p>
+        <h2 class="section__title" id="skills-title">기술</h2>
+        <p class="section__lead">기술마다 실제로 쓴 미션을 이어 두었어요.</p>
+        <table class="skills">
+          <caption class="visually-hidden">기술과 그 기술을 쓴 미션</caption>
+          <thead><tr><th scope="col">기술</th><th scope="col">무엇을 했나</th><th scope="col">쓴 곳</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">AWS</th>
+              <td>EC2, VPC·서브넷·라우팅, IAM 최소 권한, CloudTrail 감사, 비용 확인</td>
+              <td><a href="https://github.com/ignim-H/codyssey-cloud-ai-workspace" target="_blank" rel="noopener">3-1</a>, <a href="https://github.com/ignim-H/codyssey-cloud-web-deploy" target="_blank" rel="noopener">3-2</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Linux · Nginx</th>
+              <td>SSH 키 접속, systemd 서비스, 포트 점검, HTTPS 인증서 자동 갱신</td>
+              <td><a href="https://github.com/ignim-H/codyssey-cloud-ai-workspace" target="_blank" rel="noopener">3-1</a>, <a href="https://github.com/ignim-H/codyssey-cloud-web-deploy" target="_blank" rel="noopener">3-2</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Docker</th>
+              <td>이미지 빌드, 포트 매핑, 볼륨, 서버의 Nginx를 컨테이너로 전환</td>
+              <td><a href="https://github.com/ignim-H/ia-codyssey" target="_blank" rel="noopener">미션 1</a>, <a href="https://github.com/ignim-H/codyssey-cloud-web-deploy" target="_blank" rel="noopener">3-2</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Python</th>
+              <td>클래스, 예외 처리, 제너레이터, 데코레이터, 타입 힌트(mypy --strict), unittest</td>
+              <td><a href="https://github.com/ignim-H/codyssey-python-quiz" target="_blank" rel="noopener">미션 2</a>, <a href="https://github.com/ignim-H/codyssey-mini-npu" target="_blank" rel="noopener">미션 3</a>, <a href="https://github.com/ignim-H/codyssey-budget-app" target="_blank" rel="noopener">2-1</a>, <a href="https://github.com/ignim-H/codyssey-ai-gitgen" target="_blank" rel="noopener">3-3</a></td>
+            </tr>
+            <tr>
+              <th scope="row">AI API</th>
+              <td>Gemini REST 호출, 프롬프트 설계, JSON 응답 검증, 비밀값 마스킹, 오류·재시도 처리</td>
+              <td><a href="https://github.com/ignim-H/codyssey-cloud-ai-workspace" target="_blank" rel="noopener">3-1</a>, <a href="https://github.com/ignim-H/codyssey-ai-gitgen" target="_blank" rel="noopener">3-3</a></td>
+            </tr>
+            <tr>
+              <th scope="row">React · Supabase</th>
+              <td>함수 컴포넌트와 Hooks, 라우팅, 전역 상태, PostgreSQL CRUD, Vercel 배포</td>
+              <td><a href="https://github.com/ignim-H/codyssey-study-log" target="_blank" rel="noopener">1-2</a></td>
+            </tr>
+            <tr>
+              <th scope="row">HTML · CSS · JS</th>
+              <td>시맨틱 마크업, 모바일 퍼스트 반응형, fetch와 상태별 화면, 접근성 있는 폼</td>
+              <td><a href="https://github.com/ignim-H/codyssey-portfolio" target="_blank" rel="noopener">1-1</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Git · GitHub</th>
+              <td>기능 브랜치와 병합, 커밋 규칙, Pull Request, 웹훅</td>
+              <td>모든 미션</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== 저장소: GitHub API 로 카드를 채운다 ===== -->
+    <section class="section graph__node" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <h2 class="section__title" id="projects-title">저장소 전체</h2>
+        <p class="section__lead">GitHub 공개 저장소를 실시간으로 불러와요. 언어로 걸러 볼 수 있어요.</p>
         <div class="projects__filters" role="group" aria-label="언어별 필터"></div>
         <div class="projects__body" id="project-list" aria-live="polite">
-          <p class="state-message">프로젝트를 불러오려면 JavaScript 가 필요합니다.</p>
+          <p class="state-message">저장소 목록을 불러오려면 JavaScript 가 필요합니다.</p>
         </div>
       </div>
     </section>
 
     <!-- ===== Contact: 문의 폼 ===== -->
-    <section class="section section--alt" id="contact" aria-labelledby="contact-title">
+    <section class="section graph__node graph__node--end" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <h2 class="section__title" id="contact-title"><span class="section__num">04.</span> Contact</h2>
-        <p class="section__lead">궁금한 점이나 함께 하고 싶은 일이 있다면 남겨 주세요.</p>
-        <form class="contact-form reveal" id="contact-form" novalidate>
+        <h2 class="section__title" id="contact-title">연락</h2>
+        <p class="section__lead">
+          함께 하고 싶은 일이 있다면 <a href="https://github.com/ignim-H" target="_blank" rel="noopener">GitHub</a>로 연락해 주세요.
+          아래 폼은 입력 검증을 연습한 것이라 실제로 보내지는 않아요.
+        </p>
+        <form class="contact-form" id="contact-form" novalidate>
           <div class="form-field">
             <label class="form-field__label" for="name">이름</label>
             <input class="form-field__input" type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error">
@@ -156,17 +329,17 @@
             <textarea class="form-field__input" id="message" name="message" rows="5" aria-describedby="message-error"></textarea>
             <p class="form-field__error" id="message-error"></p>
           </div>
-          <button class="button button--primary" type="submit">보내기</button>
+          <button class="button button--primary" type="submit">입력 확인하기</button>
           <p class="form-success" role="status"></p>
         </form>
       </div>
     </section>
   </main>
 
-  <!-- ===== Footer: 저작권 + 소셜 링크 ===== -->
+  <!-- ===== Footer ===== -->
   <footer class="footer">
     <div class="container footer__inner">
-      <p>© <span id="year">2026</span> ignim. All rights reserved.</p>
+      <p>© <span id="year">2026</span> ignim</p>
       <ul class="footer__links">
         <li><a href="https://github.com/ignim-H" target="_blank" rel="noopener">GitHub</a></li>
         <li><a href="https://github.com/ignim-H/codyssey-portfolio" target="_blank" rel="noopener">이 사이트 코드</a></li>
