@@ -8,7 +8,16 @@ GitHub API 로 제 공개 저장소를 실시간으로 불러오고, 다크 모�
 - **저장소**: https://github.com/ignim-H/codyssey-portfolio
 - 코디세이 AI/SW 기초 · 웹 기초와 프론트엔드 미션 1-1
 
-![데스크톱 첫 화면](docs/screenshots/desktop-hero.png)
+> **v2 리뉴얼 (2026-12-27)** — 1-1 이후에 한 미션(1-2, 2-1, 3-1, 3-2, 3-3)을 넣고 디자인을 "커밋 그래프" 콘셉트로 바꿨습니다.
+> 대표 작업 3개(문제 → 한 일 → 결과 + 실제 실행 출력), 미션 9개 타임라인, 기술별 "쓴 곳" 연결이 새로 들어갔고, 1-1 의 기능은 모두 그대로 동작합니다.
+> 계획·조사·디자인: [docs/renewal/plan.md](docs/renewal/plan.md) · QA 결과(24항목): [docs/renewal/qa.md](docs/renewal/qa.md) · 공개 문구와 FAQ: [docs/renewal/launch.md](docs/renewal/launch.md)
+> 아래 1장부터의 상세 설명과 캡처는 **1-1 제출본** 기준입니다. 제출본 코드는 태그 [`v1.0-mission`](https://github.com/ignim-H/codyssey-portfolio/tree/v1.0-mission)에 그대로 있습니다.
+
+| v2 데스크톱 | v2 모바일 | v2 다크 모드 |
+| --- | --- | --- |
+| ![v2 데스크톱 첫 화면](docs/renewal/screens/desktop-hero.png) | ![v2 모바일 첫 화면](docs/renewal/screens/mobile-hero.png) | ![v2 다크 모드](docs/renewal/screens/desktop-dark.png) |
+
+![1-1 제출본 데스크톱 첫 화면](docs/screenshots/desktop-hero.png)
 
 ---
 

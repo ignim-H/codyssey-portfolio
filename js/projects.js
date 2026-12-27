@@ -62,7 +62,7 @@ const projectCardTemplate = ({ name, description, url, language, stars, forks, u
         <li>⑂ ${forks}</li>
         <li>업데이트 ${formatDate(updatedAt)}</li>
       </ul>
-      <a class="project-card__link" href="${escapeHTML(url)}" target="_blank" rel="noopener">GitHub 에서 보기 →</a>
+      <a class="project-card__link" href="${escapeHTML(url)}" target="_blank" rel="noopener">코드 보기</a>
     </article>
   </li>`;
 
